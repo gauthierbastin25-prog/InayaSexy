@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prénom – Moments Privés</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #1c1c1c, #3a0f2e);
+      color: #f2f2f2;
+    }
+    header {
+      padding: 40px 20px;
+      text-align: center;
+      background: rgba(0,0,0,0.5);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      letter-spacing: 2px;
+    }
+    header p {
+      margin-top: 10px;
+      font-style: italic;
+      color: #f5b7d2;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      background: rgba(0,0,0,0.7);
+    }
+    nav button {
+      background: none;
+      border: none;
+      color: #f2f2f2;
+      padding: 15px 25px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.3s;
+    }
+    nav button:hover, nav button.active {
+      background: rgba(245, 183, 210, 0.2);
+    }
+    .content {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .tab {
+      display: none;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+    .tab.active {
+      display: block;
+    }
+    h2 {
+      color: #f5b7d2;
+      margin-bottom: 15px;
+    }
+    .card {
+      background: rgba(0,0,0,0.5);
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+      color: #ccc;
+      background: rgba(0,0,0,0.6);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Prénom</h1>
+    <p>Moments privilégiés, élégance et discrétion</p>
+  </header>
+
+  <nav>
+    <button class="active" onclick="openTab('description', this)">Description</button>
+    <button onclick="openTab('tarifs', this)">Tarifs</button>
+    <button onclick="openTab('horaires', this)">Horaires</button>
+  </nav>
+
+  <div class="content">
+    <div id="description" class="tab active">
+      <div class="card">
+        <h2>Description</h2>
+        <p>
+          Je suis une personne douce, élégante et attentionnée, qui aime prendre le temps
+          de créer une atmosphère agréable et détendue. Chaque rencontre est pensée comme
+          un moment unique, basé sur le respect, la complicité et la discrétion.
+        </p>
+        <p>
+          Ici, tout se fait sans précipitation, dans un cadre soigné, afin que vous puissiez
+          profiter pleinement d’un instant hors du temps.
+        </p>
+      </div>
+    </div>
+
+    <div id="tarifs" class="tab">
+      <div class="card">
+        <h2>Tarifs</h2>
+        <ul>
+          <li>1 heure : XX €</li>
+          <li>2 heures : XX €</li>
+          <li>Soirée : XX €</li>
+        </ul>
+        <p>
+          Les tarifs incluent un accueil soigné et un moment privilégié. Les détails peuvent
+          être discutés avec courtoisie lors de la prise de contact.
+        </p>
+      </div>
+    </div>
+
+    <div id="horaires" class="tab">
+      <div class="card">
+        <h2>Horaires</h2>
+        <p>
+          Je reçois uniquement sur rendez-vous, afin de garantir calme et disponibilité.
+        </p>
+        <ul>
+          <li>Lundi – Vendredi : 10h00 – 20h00</li>
+          <li>Samedi : 12h00 – 22h00</li>
+          <li>Dimanche : sur demande</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 – Tous droits réservés • Discrétion et respect mutuel</p>
+  </footer>
+
+  <script>
+    function openTab(tabId, btn) {
+      document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
